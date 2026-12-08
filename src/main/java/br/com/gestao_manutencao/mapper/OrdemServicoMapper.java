@@ -3,6 +3,7 @@ package br.com.gestao_manutencao.mapper;
 import br.com.gestao_manutencao.dto.ordemServico.OrdemServicoRequestDTO;
 import br.com.gestao_manutencao.dto.ordemServico.OrdemServicoResponseDTO;
 import br.com.gestao_manutencao.entity.OrdemServico;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -36,10 +37,8 @@ public class OrdemServicoMapper {
         return ordemServico;
     }
 
-    public List<OrdemServicoResponseDTO> toResponseList(List<OrdemServico> ordemServicos) {
-        return ordemServicos.stream()
-                .map(this::toResponseDTO)
-                .toList();
+    public Page<OrdemServicoResponseDTO> toResponseList(Page<OrdemServico> ordemServicos) {
+        return ordemServicos.map(this::toResponseDTO);
     }
 
 }

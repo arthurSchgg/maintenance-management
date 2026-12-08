@@ -4,6 +4,7 @@ import br.com.gestao_manutencao.dto.equipamento.EquipamentoRequestDTO;
 import br.com.gestao_manutencao.dto.equipamento.EquipamentoResponseDTO;
 import br.com.gestao_manutencao.entity.Equipamento;
 import org.springframework.stereotype.Component;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -32,10 +33,8 @@ public class EquipamentoMapper {
         return equipamento;
     }
 
-    public List<EquipamentoResponseDTO> toResponseList(List<Equipamento> equipamentos){
-        return equipamentos.stream()
-                .map(this::toResponseDTO)
-                .toList();
+    public Page<EquipamentoResponseDTO> toResponseList(Page<Equipamento> equipamentos){
+        return equipamentos.map(this::toResponseDTO);
     }
-    
+
 }
